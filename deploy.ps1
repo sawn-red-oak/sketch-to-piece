@@ -1,7 +1,7 @@
 # Sketch to piece - deploy to Cloudflare (run deploy.bat, which runs this).
 # Signs you in to Cloudflare in your browser, makes the order storage once, publishes the site,
 # then asks YOU to type each secret into this window (they never go anywhere else).
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"   # wrangler writes notes to stderr; don't treat them as failures
 Set-Location $PSScriptRoot
 function Step($t) { Write-Host ""; Write-Host "== $t" -ForegroundColor Cyan }
 
@@ -10,7 +10,7 @@ npm install --no-fund --no-audit | Out-Host
 
 Step "Cloudflare sign-in"
 $who = (npx wrangler whoami 2>&1) -join "`n"
-if ($who -match "not authenticated" -or $who -match "You are not") {
+if ($who -notmatch "associated with the email" -and $who -notmatch "You are logged in") {
   Write-Host "A browser window will open: sign in to Cloudflare and click Allow."
   npx wrangler login | Out-Host
 } else { Write-Host "Already signed in." }
@@ -21,7 +21,7 @@ if ($toml -match "REPLACE_WITH_KV_NAMESPACE_ID") {
   $out = (npx wrangler kv namespace create ORDERS 2>&1) -join "`n"
   Write-Host $out
   $m = [regex]::Match($out, '"?id"?\s*[=:]\s*"([0-9a-f]{32})"')
-  if (-not $m.Success) { throw "Couldn't read the new storage id from the output above." }
+  if (-not $m.Success) { Write-Host "Couldn't read the new storage id from the output above."; exit 1 }
   $toml = $toml -replace "REPLACE_WITH_KV_NAMESPACE_ID", $m.Groups[1].Value
   Set-Content wrangler.toml $toml -NoNewline
   Write-Host "Storage created and saved in wrangler.toml."
