@@ -7,10 +7,10 @@ directory = "./public"
 binding = "ASSETS"
 
 # Orders, sketch photos and the per-code daily counters.
-# Create it once:  npx wrangler kv namespace create ORDERS   then paste the id here.
+# Created 2026-12-19 (sketch-to-piece-ORDERS).
 [[kv_namespaces]]
 binding = "ORDERS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "28f752060c4a4f9cb0d7e9089ea842b3"
 
 [vars]
 MODEL = "claude-sonnet-5-5"
