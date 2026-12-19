@@ -1,0 +1,41 @@
+{
+  "message": "Demo: the MOONSHINE and CATSUP sketch, traced by hand (no API call).",
+  "image_w": 1666, "image_h": 2212,
+  "pieces": [
+    {
+      "name": "MOONSHINE", "kind": "bottle", "height_in": 10.2, "cross_section": "squarish", "wonk": 0.5,
+      "silhouette": [
+        {"y": 1345, "left": 240, "right": 640}, {"y": 1300, "left": 242, "right": 642},
+        {"y": 1200, "left": 247, "right": 648}, {"y": 1100, "left": 252, "right": 652},
+        {"y": 1000, "left": 258, "right": 655}, {"y": 950, "left": 262, "right": 655},
+        {"y": 928, "left": 285, "right": 638}, {"y": 916, "left": 436, "right": 487},
+        {"y": 800, "left": 437, "right": 488}, {"y": 650, "left": 438, "right": 490},
+        {"y": 568, "left": 437, "right": 492}, {"y": 558, "left": 432, "right": 510},
+        {"y": 530, "left": 432, "right": 510}, {"y": 520, "left": 440, "right": 505}
+      ],
+      "text": [
+        {"text": "MOON", "center_y": 1088, "height": 33, "side": "front"},
+        {"text": "SHINE", "center_y": 1178, "height": 36, "side": "front"},
+        {"text": "XXX", "center_y": 1150, "height": 40, "side": "back"}
+      ],
+      "patterns": [
+        {"type": "waves", "center_y": 1020, "size": "medium"},
+        {"type": "waves", "center_y": 1297, "size": "medium"}
+      ]
+    },
+    {
+      "name": "CATSUP", "kind": "bottle", "height_in": 10.5, "cross_section": "round", "wonk": 0.5,
+      "silhouette": [
+        {"y": 1362, "left": 852, "right": 1303}, {"y": 1300, "left": 850, "right": 1305},
+        {"y": 1150, "left": 853, "right": 1295}, {"y": 1000, "left": 858, "right": 1282},
+        {"y": 976, "left": 875, "right": 1270}, {"y": 958, "left": 905, "right": 1225},
+        {"y": 900, "left": 922, "right": 1213}, {"y": 750, "left": 960, "right": 1190},
+        {"y": 600, "left": 1005, "right": 1170}, {"y": 576, "left": 1010, "right": 1168},
+        {"y": 566, "left": 1002, "right": 1172}, {"y": 512, "left": 1005, "right": 1170},
+        {"y": 505, "left": 1015, "right": 1160}
+      ],
+      "text": [{"text": "CATSUP", "center_y": 1150, "height": 50, "side": "front"}],
+      "patterns": [{"type": "line", "center_y": 895, "size": "medium", "tilt": -30}]
+    }
+  ]
+}

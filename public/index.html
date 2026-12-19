@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketch to piece</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171412">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23171412%27/%3E%3Cpath d=%27M13 5h6v6l3 4v12H10V15l3-4z%27 fill=%27%23b5462e%27/%3E%3C/svg%3E">
+<meta name="description" content="Photograph a sketch of a bottle, jar, can or column and see it as a carved, ebonized red oak piece, with a price.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f2ee,#151311);--card:light-dark(#fff,#1e1b19);--ink:light-dark(#171412,#eee9e3);--mute:light-dark(#6f675e,#a39a90);--line:light-dark(#e2dcd3,#34302c);--acc:#b5462e;--ok:light-dark(#2f7d4f,#6cc08d);--warn:light-dark(#9a6a0c,#e0b04f);--fail:light-dark(#b33a2b,#f07a69);--info:light-dark(#4a6a8a,#8fb1d4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;letter-spacing:-.01em}
+button,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label.pick:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:relative;height:min(58vh,620px);background:#171412;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#top{position:absolute;inset:0 0 auto 0;padding:calc(env(safe-area-inset-top) + 14px) 18px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;color:#f3eee8}
+#top h1{margin:0;font-size:30px;line-height:1.05;font-weight:800}
+#top p{margin:4px 0 0;font-size:13px;color:#c9c0b6;max-width:22em}
+#modes{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+#modes button{min-height:36px;padding:0 12px;font-size:13px;border-radius:999px;background:rgba(23,20,18,.6);color:#eee;border:1px solid rgba(255,255,255,.25)}
+#modes button.on{background:#f3eee8;color:#171412;border-color:#f3eee8}
+#hint{position:absolute;inset:auto 0 46%;text-align:center;color:#8d847a;font-size:14px;pointer-events:none}
+</style>
+<section id="stage">
+  <div id="top"><div><h1>Sketch to piece</h1><p>Draw a bottle, jar, can or column. Get it back in carved, ebonized red oak.</p></div></div>
+  <div id="hint">Your piece appears here</div>
+  <div id="modes"><button id="mEbony" class="on">Ebonized</button><button id="mClay">Clay</button><button id="mSpin">Spin</button></div>
+</section>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+label.pick{display:flex;align-items:center;gap:14px;padding:14px;border:1.5px dashed var(--mute);border-radius:16px;background:var(--card);cursor:pointer}
+label.pick img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:var(--line)}
+label.pick b{display:block;font-size:17px}
+label.pick span{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1 1 auto}
+#status{margin-top:12px;font-size:14px;color:var(--mute);min-height:21px}
+#status.err{color:var(--fail)}
+#msg{margin:16px 0 0;font-size:15px}
+.small{font-size:13px;color:var(--mute)}
+#codeBox{margin-bottom:14px}
+#codeBox p{margin:0 0 6px}
+</style>
+<main>
+  <div id="codeBox" hidden>
+    <p><b>Invite code</b> <span class="small">from the person who sent you this link</span></p>
+    <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your code">
+  </div>
+  <label class="pick" for="file"><img id="thumb" alt=""><div><b id="pickTitle">Photograph your sketch</b><span>or choose one from your photos</span></div></label>
+  <input id="file" type="file" accept="image/*" hidden>
+  <textarea id="note" rows="2" placeholder="Anything to add? Size, different words, a pattern..."></textarea>
+  <div class="row"><button id="go" class="acc" disabled>Make it</button><button id="demo" class="ghost">Try the demo</button></div>
+  <div id="status" role="status"></div>
+  <p id="msg"></p>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.card h2{margin:0;font-size:22px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h2 .price{color:var(--acc);font-size:24px}
+.card .size{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.chk{display:flex;gap:8px;font-size:14px;margin:4px 0}
+.chk i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--info)}
+.chk.ok i{background:var(--ok)}.chk.warn i{background:var(--warn)}.chk.fail i{background:var(--fail)}
+.q{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.q td{padding:3px 0;vertical-align:top}.q td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.order{margin-top:12px;display:grid;gap:8px}
+.order[hidden]{display:none}
+</style>
+  <div id="cards"></div>
+
+<style>
+#adminView{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+#adminView h2{margin:0 0 10px;font-size:22px}
+.ord{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ord img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;background:var(--line)}
+.ord b{display:block}
+</style>
+  <section id="adminView" hidden>
+    <h2>Orders</h2>
+    <div class="row" style="margin-top:0"><input id="admin" type="password" placeholder="admin code" autocomplete="current-password"><button id="loadOrders" class="ghost">Show</button></div>
+    <div id="orders"></div>
+  </section>
+  <p class="small" style="margin-top:28px">Prices are estimates until the shop confirms. Pieces are turned on a 4th-axis CNC from red oak, carved with a 90° V bit, then ebonized and oiled. <a href="#orders" style="color:inherit">Orders</a></p>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "sketch-to-piece",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Phone sketch -> 4th-axis carved wood piece, checks and quote",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.176.0" }
+}
